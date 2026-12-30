@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>TicketYatra Booking Entries (Admin)</title></head><body>
+<h1>TicketYatra Booking Entries</h1>
+<p>Partner-redirect/search entries only — not confirmed bookings.</p>
+<label>DB endpoint <input id="ep" size="60"></label><br>
+<label>Admin key <input id="key" type="password" size="40"></label>
+<button onclick="load()">Load entries</button><pre id="out"></pre>
+<script>
+async function load(){
+  var ep=document.getElementById('ep').value.trim(), key=document.getElementById('key').value;
+  localStorage.setItem('ty_db_endpoint',ep);
+  var r=await fetch(ep+'?key='+encodeURIComponent(key));
+  document.getElementById('out').textContent=JSON.stringify(await r.json(),null,2);
+}
+document.getElementById('ep').value=localStorage.getItem('ty_db_endpoint')||'';
+</script></body></html>

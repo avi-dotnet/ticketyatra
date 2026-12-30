@@ -471,6 +471,35 @@ function setCity(v){ document.getElementById('cityTop').value=v; syncCity(v); sh
 function swap(a,b){ var x=document.getElementById(a), y=document.getElementById(b), t=x.value; x.value=y.value; y.value=t; }
 function fmtDate(v){ if(!v) return ''; var d=new Date(v+'T00:00:00'); return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
 
+
+/* TicketYatra booking-entry DB: every search/booking click is saved (status initiated/redirected).
+   Set TY_DB_ENDPOINT to the Lambda Function URL once deployed; until then entries queue
+   in localStorage and flush automatically when the endpoint is set. Non-blocking always. */
+var TY_DB_ENDPOINT = '';
+function tyLog(entry){
+  try{
+    entry.ts = Date.now(); entry.source = location.href;
+    entry.status = entry.status || 'initiated';
+    if(!TY_DB_ENDPOINT){
+      var q = JSON.parse(localStorage.getItem('ty_pending_entries')||'[]');
+      q.push(entry); localStorage.setItem('ty_pending_entries', JSON.stringify(q.slice(-200)));
+      return;
+    }
+    var body = JSON.stringify(entry);
+    if(navigator.sendBeacon){ navigator.sendBeacon(TY_DB_ENDPOINT, new Blob([body],{type:'application/json'})); }
+    else { fetch(TY_DB_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){}); }
+  }catch(e){}
+}
+(function tyFlush(){
+  try{
+    if(!TY_DB_ENDPOINT) return;
+    var q = JSON.parse(localStorage.getItem('ty_pending_entries')||'[]');
+    if(!q.length) return;
+    localStorage.removeItem('ty_pending_entries');
+    q.forEach(function(e){ tyLog(e); });
+  }catch(e){}
+})();
+
 function searchMovies(){
   var city=document.getElementById('mCity').value,
       date=fmtDate(document.getElementById('mDate').value),
@@ -480,6 +509,7 @@ function searchMovies(){
     '🎬 Showing movies in ' + city + (date ? ' on ' + date : '') + ' · ' + lang +
     (coupon ? ' · Coupon ' + coupon + ' will apply at checkout' : '') +
     '. Partner booking links are being connected — no payment is taken on this page yet.';
+  tyLog({type:'movie',partner:'BookMyShow (partner pending)',city:city,date:document.getElementById('mDate').value,coupon:coupon,status:'search'});
   document.getElementById('movies').scrollIntoView({behavior:'smooth'});
 }
 function searchRoute(kind, fromId, toId, dateId, couponId){
@@ -491,14 +521,17 @@ function searchRoute(kind, fromId, toId, dateId, couponId){
   if(!from || !to){ r.textContent = 'Please enter both From and To cities for your ' + kind.toLowerCase() + ' search.'; return; }
   if(kind==='Flight'){
     r.textContent = '✈️ Opening live flight booking for ' + from + ' to ' + to + (date ? ' on ' + date : '') + ' with our partner Cleartrip — search and book your real ticket there.';
+    tyLog({type:'flight',partner:'Cleartrip',from:from,to:to,date:document.getElementById(dateId).value,coupon:coupon,expectedCommission:'67.50',status:'redirected'});
     window.open('https://linksredirect.com/?cid=345503&source=linkkit&url=https%3A%2F%2Fwww.cleartrip.com%2F','_blank');
     return;
   }
+  tyLog({type:'bus',partner:'AbhiBus (partner pending)',from:from,to:to,date:document.getElementById(dateId).value,coupon:coupon,status:'search'});
   r.textContent = '🚌 Searching bus tickets from ' + from + ' to ' + to +
     (date ? ' on ' + date : '') + (coupon ? ' with coupon ' + coupon : '') +
     '… Bus partner booking link is being connected — no payment is taken on this page yet.';
 }
 function pickMovie(title){
+  tyLog({type:'movie',partner:'BookMyShow (partner pending)',movie:title,city:document.getElementById('mCity').value,status:'initiated'});
   showTab('movie');
   document.getElementById('result').textContent =
     '🎬 ' + title + ' in ' + document.getElementById('mCity').value +
