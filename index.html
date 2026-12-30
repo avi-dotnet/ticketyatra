@@ -475,7 +475,7 @@ function fmtDate(v){ if(!v) return ''; var d=new Date(v+'T00:00:00'); return d.t
 /* TicketYatra booking-entry DB: every search/booking click is saved (status initiated/redirected).
    Set TY_DB_ENDPOINT to the Lambda Function URL once deployed; until then entries queue
    in localStorage and flush automatically when the endpoint is set. Non-blocking always. */
-var TY_DB_ENDPOINT = '';
+var TY_DB_ENDPOINT = 'https://7fw5lbsbohr6bitnyovp5et4ru0aswbm.lambda-url.ap-south-1.on.aws/';
 function tyLog(entry){
   try{
     entry.ts = Date.now(); entry.source = location.href;
