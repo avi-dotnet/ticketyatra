@@ -32,7 +32,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"TicketYatra","url":"https://ticketyatra.amplify.app/","inLanguage":"en-IN","description":"Movie, bus and flight ticket and hotel booking in India with transparent pricing and coupons.","publisher":{"@type":"Organization","name":"TicketYatra","url":"https://ticketyatra.amplify.app/","description":"TicketYatra helps travellers in India search and compare movie, bus and flight tickets with a transparent 2% platform fee and coupons. Flight booking is completed through a booking partner; listings marked Sample are illustrations until partner links are connected.","areaServed":"IN"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What fee does TicketYatra charge?","acceptedAnswer":{"@type":"Answer","text":"Only a transparent 2% platform fee, shown clearly in the price breakdown before you pay."}},{"@type":"Question","name":"Can I book train tickets?","acceptedAnswer":{"@type":"Answer","text":"Train booking is coming soon through the authorised IRCTC agent route."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, create and verify your account before booking so your tickets and refunds stay linked to you."}},{"@type":"Question","name":"Are the coupons real?","acceptedAnswer":{"@type":"Answer","text":"Yes, apply FIRST50, MOVIE20, BUS10 or FLY5 at checkout where eligible; the final discount is confirmed before payment."}},{"@type":"Question","name":"Can I book hotels on TicketYatra?","acceptedAnswer":{"@type":"Answer","text":"Yes. Hotel booking is live through our partners MakeMyTrip and Goibibo. Live rooms, final prices, taxes and cancellation terms are shown on the partner site before you pay, and TicketYatra may earn a commission at no extra cost to you."}},{"@type":"Question","name":"Are the movies and fares shown live?","acceptedAnswer":{"@type":"Answer","text":"Listings marked “Sample” use original sample artwork and sample fares while partner booking links are being connected. Live showtimes, seats and fares will appear once partner links go live, and no payment is taken on this page until then."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What fee does TicketYatra charge?","acceptedAnswer":{"@type":"Answer","text":"Only a transparent 2% platform fee, shown clearly in the price breakdown before you pay."}},{"@type":"Question","name":"Can I book train tickets?","acceptedAnswer":{"@type":"Answer","text":"Train booking is coming soon through the authorised IRCTC agent route."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, create and verify your account before booking so your tickets and refunds stay linked to you."}},{"@type":"Question","name":"Are the coupons real?","acceptedAnswer":{"@type":"Answer","text":"Yes, apply FIRST50, MOVIE20, BUS10 or FLY5 at checkout where eligible; the final discount is confirmed before payment."}},{"@type":"Question","name":"Can I book hotels on TicketYatra?","acceptedAnswer":{"@type":"Answer","text":"Yes. Hotel booking is live through our partners MakeMyTrip, Goibibo and Skyscanner. Live rooms, final prices, taxes and cancellation terms are shown on the partner site before you pay, and TicketYatra may earn a commission at no extra cost to you."}},{"@type":"Question","name":"Are the movies and fares shown live?","acceptedAnswer":{"@type":"Answer","text":"Listings marked “Sample” use original sample artwork and sample fares while partner booking links are being connected. Live showtimes, seats and fares will appear once partner links go live, and no payment is taken on this page until then."}}]}
 </script>
 <style>
 :root{--red:#e50914;--dark:#14141c;--muted:#555a66;--line:#e6e7ee;--bg:#f6f7fb;--card:#fff;--green:#0a7d42;--amber:#b26a00}
@@ -314,7 +314,7 @@ footer .flogo span{color:#ff3b47}
   <!-- Flights -->
   <section class="block" id="flights">
     <h2>✈️ Popular Flight Routes<span class="sampletag">Sample fares</span></h2>
-    <p class="sub">Compare flight fares across airlines for domestic and international travel. Fares below are sample fares for illustration — tap Search Flights above to book live fares with our partner Cleartrip.</p>
+    <p class="sub">Compare flight fares across airlines for domestic and international travel. Fares below are sample fares for illustration — tap Search Flights above to book live fares with our partner Cleartrip, or book directly with Air India below.</p>
     <div class="cards">
       <div class="tcard"><div class="op">SkyYatra Air</div><div class="type">Non-stop · Economy · 15 kg check-in</div>
         <div class="times"><div><div class="tm">06:20</div><div class="city">Delhi (DEL)</div></div><div class="dur">2h 10m</div><div><div class="tm">08:30</div><div class="city">Mumbai (BOM)</div></div></div>
@@ -328,6 +328,9 @@ footer .flogo span{color:#ff3b47}
         <div class="times"><div><div class="tm">11:40</div><div class="city">Mumbai (BOM)</div></div><div class="dur">1h 15m</div><div><div class="tm">12:55</div><div class="city">Goa (GOI)</div></div></div>
         <div class="amen">Free seat selection* · Meal included</div>
         <div class="price"><div><span class="amt">₹3,199</span> <span class="per">sample fare</span></div><button onclick="pickRoute('Flight','Mumbai','Goa')">Book Flight</button></div></div>
+      <div class="tcard"><div class="op">Air India</div><div class="type">Domestic and international flights</div>
+        <div class="amen">Live fares and booking on the partner site</div>
+        <div class="price"><div><span class="per">Partner booking</span></div><a href="https://bitli.in/3zvtYe7" target="_blank" rel="sponsored noopener" onclick="tyLog({type:'flight',partner:'Air India',status:'redirected',expectedCommission:'100-325'})"><button>Book Flights</button></a></div></div>
     </div>
     <h3 style="margin:24px 0 8px">Flight Ticket Booking in India</h3>
     <p>Before paying, check departure and arrival airports, baggage allowance and fare rules for changes or cancellation. Apply coupon <b>FLY5</b> where eligible. Popular routes include Delhi to Mumbai, Delhi to Bengaluru, Mumbai to Goa and Bengaluru to Hyderabad.</p>
@@ -350,6 +353,9 @@ footer .flogo span{color:#ff3b47}
       <div class="tcard"><div class="op">Goibibo Hotels</div><div class="type">Hotels and stays across India</div>
         <div class="amen">Live prices and offers on the partner site</div>
         <div class="price"><div><span class="per">Partner booking</span></div><a href="https://bitli.in/3JbU59p" target="_blank" rel="sponsored noopener" onclick="tyLog({type:'hotel',partner:'Goibibo',status:'redirected',expectedCommission:'100'})"><button>Book Hotels</button></a></div></div>
+      <div class="tcard"><div class="op">Skyscanner Hotels</div><div class="type">Compare hotel prices across booking sites</div>
+        <div class="amen">Live prices and offers on the partner site</div>
+        <div class="price"><div><span class="per">Partner booking</span></div><a href="https://bitli.in/e4syiAR" target="_blank" rel="sponsored noopener" onclick="tyLog({type:'hotel',partner:'Skyscanner',status:'redirected',expectedCommission:'3%'})"><button>Compare Hotels</button></a></div></div>
     </div>
     <p style="margin-top:16px">TicketYatra may earn a commission when you book through these partner links, at no extra cost to you. Final room price, taxes, cancellation terms and confirmation are shown by the partner before you pay.</p>
   </section>
@@ -447,7 +453,7 @@ footer .flogo span{color:#ff3b47}
     <details><summary>Can I book train tickets?</summary><p>Train booking is coming soon through the authorised IRCTC agent route.</p></details>
     <details><summary>Do I need an account?</summary><p>Yes, create and verify your account before booking so your tickets and refunds stay linked to you.</p></details>
     <details><summary>Are the coupons real?</summary><p>Yes, apply FIRST50, MOVIE20, BUS10 or FLY5 at checkout where eligible; the final discount is confirmed before payment.</p></details>
-    <details><summary>Can I book hotels on TicketYatra?</summary><p>Yes. Hotel booking is live through our partners MakeMyTrip and Goibibo. Live rooms, final prices, taxes and cancellation terms are shown on the partner site before you pay, and TicketYatra may earn a commission at no extra cost to you.</p></details>
+    <details><summary>Can I book hotels on TicketYatra?</summary><p>Yes. Hotel booking is live through our partners MakeMyTrip, Goibibo and Skyscanner. Live rooms, final prices, taxes and cancellation terms are shown on the partner site before you pay, and TicketYatra may earn a commission at no extra cost to you.</p></details>
     <details><summary>Are the movies and fares shown live?</summary><p>Listings marked “Sample” use original sample artwork and sample fares while partner booking links are being connected. Live showtimes, seats and fares will appear once partner links go live, and no payment is taken on this page until then.</p></details>
   </section>
 
